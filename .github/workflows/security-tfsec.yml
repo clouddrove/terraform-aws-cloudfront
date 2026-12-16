@@ -1,6 +1,12 @@
 name: tfsec
 permissions: write-all
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - '**/*.tf'
+      - '*.tf'
   pull_request:
     paths:
       - '**/*.tf'
@@ -10,6 +16,7 @@ jobs:
   tfsec:
     if: github.actor != 'dependabot[bot]'
     uses: clouddrove/github-shared-workflows/.github/workflows/security-tfsec.yml@v2
-    secrets: inherit
+    secrets:
+      GITHUB: ${{ secrets.GITHUB }}
     with:
       working_directory: '.'

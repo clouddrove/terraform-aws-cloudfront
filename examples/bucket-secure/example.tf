@@ -3,7 +3,7 @@ provider "aws" {
 }
 
 locals {
-  region      = "us-east-1"
+  region      = "ca-central-1"
   name        = "cloudfront"
   environment = "test"
 
