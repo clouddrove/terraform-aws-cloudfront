@@ -12,7 +12,7 @@ locals {
 
 module "s3_bucket" {
   source  = "clouddrove/s3/aws"
-  version = "2.0.1"
+  version = "2.0.2"
 
   name        = "${local.name}-secure-bucket-cdn"
   environment = local.environment
